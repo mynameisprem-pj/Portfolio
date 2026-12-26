@@ -2,6 +2,8 @@
 
 My portfolio, drawn as a Nepali market street. Roll up a shutter and play with a mini version of something I built.
 
+Live at <https://mynameisprem-pj.vercel.app>.
+
 ## Run it
 
 There is nothing to install or build. The scripts are JavaScript modules, so open the folder through a small server instead of double-clicking `index.html`:
@@ -23,7 +25,7 @@ js/main.js        The sky, the shutters, and opening and closing a shop
 js/shops.js       The list of projects. Edit text and links here
 js/toys.js        One mini version for each project
 js/sound.js       Sound effects, made in code
-assets/           The tab icon
+assets/           The tab icon and the picture shown when the link is shared
 vercel.json       Settings for Vercel
 ```
 

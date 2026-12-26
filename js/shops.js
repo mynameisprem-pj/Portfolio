@@ -16,6 +16,7 @@ export const SHOPS = [
     how: "No login. Nearly every tool runs inside the browser, so files stay on the visitor’s own device.",
     s: "TypeScript, Next.js and React",
     repo: "sundry",
+    live: "https://sundry-green.vercel.app",
     art: `<path fill="#fff3da" d="M28 6h44l24 26v50a12 12 0 0 1-12 12H16A12 12 0 0 1 4 82V32Z"/><path fill="#e2cfa6" d="M72 6l24 26v50a12 12 0 0 1-12 12H72Z"/><circle cx="50" cy="28" r="8" fill="#1b1710"/><path d="M28 54a22 20 0 0 0 44 0" fill="none" stroke="#1b1710" stroke-width="10" stroke-linecap="round"/>`,
     shelf: `${[
       [20, 96, "#d63c34", 0],
