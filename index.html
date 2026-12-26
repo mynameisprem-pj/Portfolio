@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prem's Pasal</title>
+    <meta
+      name="claude:search"
+      content="A portfolio website drawn as a Nepali market street called Prem's Pasal. Visitors roll up thirteen painted shop shutters, and each one opens onto a small playable toy version of a software project, with links to the code. The sky follows the time in Kathmandu. Ends with WhatsApp, Instagram, GitHub and LinkedIn painted on a brick wall."
+    />
+    <meta
+      name="description"
+      content="Prem builds apps, games and websites with AI tools. Roll up a shutter and play with thirteen of them."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="assets/favicon.svg" />
+    <meta property="og:title" content="Prem's Pasal" />
+    <meta property="og:description" content="Roll up a shutter and play with something I built." />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Khand:wght@700&family=Lobster&family=Modak&family=Mukta:wght@400;600;800&family=Rozha+One&family=Yatra+One&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body data-t="day">
+    <header class="sky">
+      <button id="sun" aria-label="Move the time of day forward"></button>
+      <svg class="peaks" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path
+          class="p1"
+          d="M0 250 110 160 190 200 300 96 372 158 430 128 560 214 660 120 716 60 742 34 770 74 800 58 846 128 930 190 1040 104 1120 168 1210 88 1300 170 1400 118 1500 196 1600 150V360H0Z"
+        />
+        <path
+          class="p1s"
+          d="M300 96 330 150 312 190 372 250 430 260 372 158ZM742 34 752 96 736 130 790 190 780 240 880 260 930 190 846 128 800 58 770 74ZM1040 104 1056 150 1044 180 1110 240 1180 230 1120 168ZM1210 88 1230 146 1216 176 1290 236 1360 230 1300 170ZM110 160 124 200 118 226 190 250 240 240 190 200Z"
+        />
+        <path
+          class="p2"
+          d="M0 262C140 200 240 258 360 228S600 190 760 246 1020 204 1180 238 1450 200 1600 244V360H0Z"
+        />
+        <path class="p3" d="M0 322C120 280 220 238 330 236S560 316 760 322 1240 268 1600 316V360H0Z" />
+        <g class="stupa" transform="translate(330 238)">
+          <path fill="#f7efe0" d="M-62 4C-62-34-34-52 0-52S62-34 62 4Z" />
+          <path fill="#d9c9ae" d="M20-49C46-42 62-26 62 4H34C40-20 34-38 20-49Z" />
+          <path fill="#f0b429" d="M-20-78h40v28h-40Z" />
+          <path fill="#c98a12" d="M10-78h10v28H10Z" />
+          <path
+            stroke="#1c1c3a"
+            stroke-width="2.4"
+            fill="none"
+            d="M-15-66q5-5 11 0M4-66q5-5 11 0M0-64q4 5-1 8"
+          />
+          <path fill="#f0b429" d="M-16-80 0-138 16-80Z" />
+          <path fill="#c98a12" d="M0-138 16-80H5Z" />
+          <path fill="#d8322a" d="M-9-140h18l-4-7H-5Z" />
+          <rect x="-74" y="2" width="148" height="9" fill="#efe2c8" />
+        </g>
+      </svg>
+      <svg class="flags" aria-hidden="true"></svg>
+      <nav>
+        <p><b id="clock">Kathmandu</b></p>
+        <a href="#shops">Shops</a><a href="#contact">Contact</a>
+        <button id="snd" aria-pressed="true">Sound on</button>
+      </nav>
+    </header>
+
+    <div class="town">
+      <div class="side" aria-hidden="true"></div>
+      <main>
+        <svg class="roof" viewBox="0 0 1240 92" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+          <g fill="#20202c">
+            <rect x="1010" y="26" width="86" height="60" rx="10" />
+            <rect x="1034" y="14" width="38" height="14" rx="5" />
+          </g>
+          <path d="M1010 44h86M1010 58h86M1010 72h86" stroke="#3b3b4e" stroke-width="4" />
+          <path fill="#33333f" d="M1078 26h8q10 0 10 10v40q0 10-10 10h-8Z" />
+          <path d="M1130 92V22M1106 30h48M1112 40h36M1118 50h24" stroke="#4a3b36" stroke-width="4" />
+          <g stroke="#6b4a3c" stroke-width="3">
+            <path d="M700 92V34M960 92V34" />
+            <path d="M700 40q130 18 260 0" fill="none" />
+          </g>
+          <path fill="#ff6f45" d="M738 45l44 4-2 40-40-3Z" />
+          <path fill="#fff3da" d="M800 50h40v26h-40Z" />
+          <path fill="#2457c5" d="M860 50l44-4 2 36-42 3Z" />
+        </svg>
+        <section class="top">
+          <div class="sign">
+            <h1>Prem's Pasal</h1>
+            <p class="np" lang="ne">प्रेमको पसल</p>
+            <p>Apps, games and websites, built with AI tools and learned in public.</p>
+          </div>
+          <div class="win">
+            <p class="say" id="say">
+              Namaste! Pasal means shop. Roll up a shutter and play with a mini version of something I built.
+            </p>
+            <div class="frame">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Cartoon portrait of Prem"
+                preserveAspectRatio="xMidYMin slice"
+                viewBox="0 26 460 434"
+              >
+                <defs>
+                  <clipPath id="av-lh"><rect x="100" y="0" width="75" height="230" /></clipPath>
+                </defs>
+                <rect width="460" height="460" fill="#ff6f45" />
+                <rect x="230" y="184" width="46" height="46" fill="#ff8f5c" />
+                <rect x="230" y="414" width="46" height="46" fill="#ffb48a" />
+                <rect x="276" y="0" width="46" height="46" fill="#ff8f5c" />
+                <rect x="276" y="46" width="46" height="46" fill="#ff8f5c" />
+                <rect x="276" y="276" width="46" height="46" fill="#ff5a36" />
+                <rect x="276" y="322" width="46" height="46" fill="#ffb48a" />
+                <rect x="322" y="138" width="46" height="46" fill="#ffb48a" />
+                <rect x="322" y="230" width="46" height="46" fill="#ff5a36" />
+                <rect x="322" y="276" width="46" height="46" fill="#ffb48a" />
+                <rect x="322" y="322" width="46" height="46" fill="#ff8f5c" />
+                <rect x="322" y="368" width="46" height="46" fill="#ffe0c7" />
+                <rect x="322" y="414" width="46" height="46" fill="#ff5a36" />
+                <rect x="368" y="46" width="46" height="46" fill="#ffe0c7" />
+                <rect x="368" y="138" width="46" height="46" fill="#ffb48a" />
+                <rect x="368" y="184" width="46" height="46" fill="#ff8f5c" />
+                <rect x="368" y="230" width="46" height="46" fill="#ffb48a" />
+                <rect x="368" y="276" width="46" height="46" fill="#ffb48a" />
+                <rect x="368" y="322" width="46" height="46" fill="#ffe0c7" />
+                <rect x="368" y="368" width="46" height="46" fill="#ff5a36" />
+                <rect x="414" y="0" width="46" height="46" fill="#ff5a36" />
+                <rect x="414" y="46" width="46" height="46" fill="#ffe0c7" />
+                <rect x="414" y="92" width="46" height="46" fill="#ffb48a" />
+                <rect x="414" y="138" width="46" height="46" fill="#ffb48a" />
+                <rect x="414" y="184" width="46" height="46" fill="#ffe0c7" />
+                <rect x="414" y="230" width="46" height="46" fill="#ffe0c7" />
+                <rect x="414" y="276" width="46" height="46" fill="#ffe0c7" />
+                <rect x="414" y="368" width="46" height="46" fill="#ff8f5c" />
+                <rect x="414" y="414" width="46" height="46" fill="#ff5a36" />
+                <g transform="translate(-27 4) scale(1.12)">
+                  <defs>
+                    <clipPath id="av-f">
+                      <path
+                        d="M155 150 C153 185 156 214 168 240 C180 264 204 283 227 283 C250 283 274 264 286 240 C298 214 301 185 299 150 C296 112 262 96 227 96 C192 96 158 112 155 150 Z"
+                      />
+                    </clipPath>
+                    <clipPath id="av-h">
+                      <path
+                        d="M150 196 C138 178 128 150 133 122 L124 116 L137 104 L134 90 L148 86 L150 68 L166 70 L172 52 L188 58 L198 38 L213 50 L228 34 L240 49 L258 40 L264 55 L284 52 L286 68 L304 72 L302 86 L319 94 L312 106 L325 118 L316 128 C321 152 314 178 303 196 L298 168 C296 152 290 142 281 134 L276 146 L262 126 L252 140 L238 122 L222 140 L212 124 L196 146 L184 132 L176 154 L168 146 C160 158 156 176 155 194 Z"
+                      />
+                    </clipPath>
+                    <clipPath id="av-s">
+                      <path
+                        id="av-sp"
+                        d="M-20 480 C-10 410 20 378 70 358 C110 344 138 334 160 316 C176 344 206 356 229 356 C252 356 282 344 298 316 C320 334 348 344 388 358 C438 378 468 410 478 480 Z"
+                      />
+                    </clipPath>
+                  </defs>
+                  <path
+                    d="M176 240 L176 296 C174 306 168 312 158 318 L170 362 L290 362 L300 318 C290 312 285 306 284 296 L284 240 Z"
+                    fill="#bf7a4f"
+                  />
+                  <path
+                    d="M176 262 C196 296 258 302 284 258 L284 290 C258 322 200 320 176 286 Z"
+                    fill="#94552f"
+                  />
+                  <g clip-path="url(#av-s)">
+                    <rect x="-30" y="300" width="520" height="200" fill="#17171f" />
+                    <path
+                      d="M-20 480 C-10 410 20 378 70 358 C110 344 138 334 160 316"
+                      fill="none"
+                      stroke="#ffd9b8"
+                      stroke-width="13"
+                    />
+                    <path
+                      d="M478 480 C468 410 438 378 388 358 C348 344 320 334 298 316"
+                      fill="none"
+                      stroke="#ffd9b8"
+                      stroke-width="13"
+                    />
+                    <path
+                      d="M160 316 C176 344 206 356 229 356 C252 356 282 344 298 316"
+                      fill="none"
+                      stroke="#2a2a38"
+                      stroke-width="22"
+                    />
+                  </g>
+                  <path d="M158 176 C140 168 130 184 135 204 C139 224 150 238 162 234 Z" fill="#cc8557" />
+                  <path
+                    d="M155 188 C145 184 141 194 145 206 C148 216 153 222 159 220"
+                    fill="none"
+                    stroke="#94552f"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path d="M297 176 C315 168 325 184 320 204 C316 224 305 238 293 234 Z" fill="#b9744a" />
+                  <path
+                    d="M300 188 C310 184 314 194 310 206 C307 216 302 222 296 220"
+                    fill="none"
+                    stroke="#83492a"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M155 150 C153 185 156 214 168 240 C180 264 204 283 227 283 C250 283 274 264 286 240 C298 214 301 185 299 150 C296 112 262 96 227 96 C192 96 158 112 155 150 Z"
+                    fill="#dc9564"
+                  />
+                  <g clip-path="url(#av-f)">
+                    <path d="M310 90 L262 90 C286 140 284 214 244 290 L310 290 Z" fill="#c67e50" />
+                    <path
+                      d="M150 150 L168 150 L180 158 L198 150 L214 130 L224 146 L240 128 L254 146 L264 132 L278 152 L284 142 L310 170 L310 80 L140 80 Z"
+                      fill="#a86238"
+                      opacity=".6"
+                    />
+                    <ellipse cx="180" cy="212" rx="15" ry="9" fill="#ee9f78" opacity=".55" />
+                  </g>
+                  <path
+                    d="M169 159 C180 149 197 149 211 156 L210 163 C196 157 182 157 171 163 Z"
+                    fill="#16131a"
+                  />
+                  <path
+                    d="M286 159 C275 149 258 149 244 156 L245 163 C259 157 273 157 284 163 Z"
+                    fill="#16131a"
+                  />
+                  <g>
+                    <path d="M173 181 C181 170 199 170 208 183 C199 190 182 190 173 181Z" fill="#fff8f0" />
+                    <g class="eye">
+                      <circle cx="191" cy="180" r="8" fill="#2b1710" />
+                      <circle cx="194" cy="177" r="2.6" fill="#fff" />
+                    </g>
+                    <path
+                      d="M171 181 C181 168 200 168 209 183"
+                      fill="none"
+                      stroke="#16131a"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                    <path d="M282 181 C274 170 256 170 247 183 C256 190 273 190 282 181Z" fill="#fff8f0" />
+                    <g class="eye">
+                      <circle cx="264" cy="180" r="8" fill="#2b1710" />
+                      <circle cx="267" cy="177" r="2.6" fill="#fff" />
+                    </g>
+                    <path
+                      d="M284 181 C274 168 255 168 246 183"
+                      fill="none"
+                      stroke="#16131a"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M233 176 C236 192 243 204 241 211 C238 218 218 218 214 211"
+                    fill="none"
+                    stroke="#94552f"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M203 236 C216 243 240 243 254 233 C247 251 213 254 203 236 Z" fill="#a8473f" />
+                  <path
+                    d="M201 235 C216 242 240 242 256 231"
+                    fill="none"
+                    stroke="#6d2a26"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path d="M227 145 C232 150 232 160 227 165 C222 160 222 150 227 145Z" fill="#e0202f" />
+                  <path
+                    d="M150 196 C138 178 128 150 133 122 L124 116 L137 104 L134 90 L148 86 L150 68 L166 70 L172 52 L188 58 L198 38 L213 50 L228 34 L240 49 L258 40 L264 55 L284 52 L286 68 L304 72 L302 86 L319 94 L312 106 L325 118 L316 128 C321 152 314 178 303 196 L298 168 C296 152 290 142 281 134 L276 146 L262 126 L252 140 L238 122 L222 140 L212 124 L196 146 L184 132 L176 154 L168 146 C160 158 156 176 155 194 Z"
+                    fill="#15131c"
+                  />
+                  <g clip-path="url(#av-h)">
+                    <g fill="none" stroke="#3a3650" stroke-width="5" stroke-linecap="round">
+                      <path d="M176 116 C182 92 196 76 214 70" />
+                      <path d="M206 108 C212 90 224 78 240 72" />
+                      <path d="M242 106 C250 92 262 84 276 82" />
+                      <path d="M280 118 C286 106 292 100 302 98" />
+                      <path d="M154 134 C154 116 158 102 166 94" />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+        <svg class="wires" viewBox="0 0 1240 60" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M0 8Q300 60 620 14T1240 20M0 14Q260 40 640 18T1240 6M0 4Q420 72 760 16T1240 28M0 20Q200 34 500 22T1240 14"
+          />
+        </svg>
+        <h2 class="vh">Projects</h2>
+        <div id="shops"></div>
+        <p class="tally" id="tally" role="status"></p>
+      </main>
+      <div class="side b" aria-hidden="true"></div>
+    </div>
+
+    <div class="road">
+      <button id="dog" aria-label="Wake the street dog">
+        <svg viewBox="0 0 150 90">
+          <ellipse cx="76" cy="82" rx="66" ry="7" fill="#0003" />
+          <g class="down">
+            <path fill="#c98a4b" d="M14 80C10 48 44 36 78 40s50 20 50 40Z" />
+            <path fill="#a56b34" d="M14 80C12 62 22 52 34 47 30 62 42 74 62 80Z" />
+            <path fill="#c98a4b" d="M92 80C88 60 102 50 118 52s26 12 26 20-8 8-20 8Z" />
+            <path fill="#7d4c22" d="M100 56C94 66 98 74 106 76 112 68 112 60 100 56Z" />
+            <circle cx="143" cy="70" r="4" fill="#23202a" />
+            <path d="M118 65q5 4 10 0" stroke="#23202a" stroke-width="2.5" fill="none" />
+            <path
+              d="M16 78Q-2 78 8 62"
+              stroke="#a56b34"
+              stroke-width="8"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </g>
+          <g class="up">
+            <path fill="#c98a4b" d="M36 82C30 52 50 42 74 42l30-6 4 46H94l-4-22-26 4-6 18Z" />
+            <path fill="#a56b34" d="M36 82C32 60 44 50 52 46 50 60 56 66 64 64l-6 18Z" />
+            <path fill="#c98a4b" d="M88 40C84 18 96 8 112 10s28 14 30 22-10 10-24 10Z" />
+            <path fill="#7d4c22" d="M92 14 84-2 104 8ZM108 10 112-4 120 12Z" />
+            <circle cx="142" cy="28" r="4" fill="#23202a" />
+            <circle cx="116" cy="22" r="3" fill="#23202a" />
+            <path
+              d="M38 60Q18 52 22 32"
+              stroke="#a56b34"
+              stroke-width="8"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </g>
+        </svg>
+        <span lang="ne">भौ भौ!</span>
+      </button>
+      <svg class="bike" viewBox="0 0 170 110" aria-hidden="true">
+        <ellipse cx="86" cy="102" rx="78" ry="6" fill="#0003" />
+        <g fill="none" stroke="#1d1d28" stroke-width="8">
+          <circle cx="34" cy="80" r="20" />
+          <circle cx="138" cy="80" r="20" />
+        </g>
+        <path d="M34 80 62 50h50l26 30M112 50l-8-26h-14" stroke="#8a93a3" stroke-width="6" fill="none" />
+        <path fill="#d8322a" d="M66 36h42l8 18-30 8-24-8Z" />
+        <path fill="#a8201c" d="M96 36h12l8 18-14 4Z" />
+        <path fill="#1d1d28" d="M16 40q28-10 52 0v10H24Z" />
+        <path fill="#8a93a3" d="M66 62h36v24H72Z" />
+        <circle cx="118" cy="38" r="8" fill="#ffe9a8" />
+      </svg>
+    </div>
+
+    <section id="contact">
+      <h2>Need an app or a website? Message Prem.</h2>
+      <a class="ad" href="https://wa.me/9779702080028?text=Namaste%20Prem%2C%20I%20saw%20your%20website."
+        ><span>WhatsApp</span><b>+977 970 208 0028</b></a
+      >
+      <div class="posters">
+        <a href="https://www.instagram.com/mynameisprem_pj/"
+          ><span>Instagram</span><b>@mynameisprem_pj</b><i>A new coding reel every day</i></a
+        >
+        <a href="https://github.com/mynameisprem-pj"
+          ><span>GitHub</span><b>mynameisprem-pj</b><i>The code behind every shutter</i></a
+        >
+        <a href="https://www.linkedin.com/in/mynameisprem-pj/"
+          ><span>LinkedIn</span><b>mynameisprem-pj</b><i>Work, and what I'm learning</i></a
+        >
+      </div>
+    </section>
+
+    <dialog id="shop" aria-labelledby="sname">
+      <div class="sbar">
+        <h2 id="sname"></h2>
+        <button id="shut">Pull it down</button>
+      </div>
+      <div class="inside">
+        <div class="stall">
+          <div class="toy" id="toy"></div>
+          <div class="big" id="big" aria-hidden="true"></div>
+        </div>
+        <div class="card">
+          <p id="what"></p>
+          <p id="how"></p>
+          <p id="stack"></p>
+          <div id="links"></div>
+          <button id="next"></button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
