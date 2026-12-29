@@ -1,4 +1,4 @@
-import { SHOPS } from "./shops.js";
+import { LANES, SHOPS } from "./shops.js";
 import { beep, rattle, toggleSound } from "./sound.js";
 
 const $ = (s, r = document) => r.querySelector(s),
@@ -7,16 +7,56 @@ const GH = "https://github.com/mynameisprem-pj/";
 
 const ALL = SHOPS.length,
   pic = (s) => `<svg viewBox="0 0 100 100">${s.art}</svg>`;
-const paint = (s) => (s.shelf ? `<svg viewBox="0 0 950 152">${s.shelf}</svg>` : pic(s));
+const paint = (s) => (s.shelf ? `<svg viewBox="0 0 ${s.board.join(" ")}">${s.shelf}</svg>` : pic(s));
 const font = (s) => {
   const m = s.t.match(/^(\d+) (\S+) (.+)$/);
   return `font-weight:${m[1]};font-family:${m[3].replace(/"/g, "'")},sans-serif;`;
 };
 const fs = (s) => s.t.split(" ")[1];
-$("#shops").innerHTML = SHOPS.map(
-  (s) =>
-    `<a class="tile${s.wide ? " wide" : ""}" href="#${s.id}" data-id="${s.id}" style="--c:${s.c}"><div class="bd" style="background:${s.c};color:${s.f};${font(s)}"><span style="font-size:${fs(s)}">${s.n}</span></div><div class="sh"><div class="in">${paint(s)}</div><div class="sl">${paint(s)}</div></div><div class="step"></div></a>`,
+const tile = (s) =>
+  `<a class="tile${s.wide ? " wide" : ""}" href="#${s.id}" data-id="${s.id}" style="--c:${s.c};--w:${s.wide || 1}"><div class="bd" style="background:${s.c};color:${s.f};${font(s)}"><span style="font-size:${fs(s)}">${s.n}</span></div><div class="sh"><div class="in">${paint(s)}</div><div class="sl">${paint(s)}</div></div><div class="step"></div>${s.fresh ? '<b class="fresh">New</b>' : ""}</a>`;
+const street = $("#shops");
+street.innerHTML = LANES.map(
+  (l) =>
+    `<section class="galli" aria-label="${l.n}" style="--paint:${l.wall}">${l.shops.map(tile).join("")}</section>`,
 ).join("");
+$("#posts").innerHTML = LANES.map(
+  (l) =>
+    `<button aria-pressed="false"><b>${l.n}</b><span><i lang="ne">${l.np}</i> ${l.shops.length} shops</span></button>`,
+).join("");
+
+/* ---------- walking between the lanes: the motorbike rides along with the scroll ---------- */
+const posts = [...$("#posts").children],
+  bike = $("#bike");
+let lane = 0,
+  lastX = 0;
+const walk = (i, smooth = true) =>
+  street.scrollTo({ left: i * street.clientWidth, behavior: smooth && !calm ? "smooth" : "instant" });
+const ride = () => {
+  const x = street.scrollLeft,
+    room = street.scrollWidth - street.clientWidth;
+  if (Math.abs(x - lastX) > 1) bike.classList.toggle("back", x < lastX);
+  lastX = x;
+  bike.style.setProperty("--p", room ? x / room : 0);
+  lane = Math.round(x / (street.clientWidth || 1));
+  posts.forEach((p, i) => p.setAttribute("aria-pressed", i == lane));
+};
+street.addEventListener("scroll", ride, { passive: true });
+posts.forEach(
+  (p, i) =>
+    (p.onclick = () => {
+      beep(420 + i * 90, 0.12);
+      walk(i);
+    }),
+);
+bike.onclick = () => {
+  beep(110, 0.35, "sawtooth", 0.06);
+  walk((lane + 1) % LANES.length);
+};
+const keep = new ResizeObserver(() => walk(lane, false));
+keep.observe(street);
+ride();
+const laneOf = (s) => LANES.findIndex((l) => l.shops.includes(s));
 
 $("#snd").onclick = (e) => {
   const loud = toggleSound();
@@ -160,6 +200,7 @@ function open(s) {
   const was = dlg.open;
   if (!was) dlg.showModal();
   dlg.scrollTop = 0;
+  if (laneOf(s) != lane) walk(laneOf(s), false);
   const t = $(`[data-id=${s.id}] .sh`).getBoundingClientRect(),
     d = dlg.getBoundingClientRect();
   if (!was && !calm && t.bottom > 0 && t.top < innerHeight)

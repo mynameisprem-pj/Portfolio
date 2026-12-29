@@ -5,11 +5,11 @@
     <title>Prem's Pasal</title>
     <meta
       name="claude:search"
-      content="A portfolio website drawn as a Nepali market street called Prem's Pasal. Visitors roll up thirteen painted shop shutters, and each one opens onto a small playable toy version of a software project, with links to the code. The sky follows the time in Kathmandu. Ends with WhatsApp, Instagram, GitHub and LinkedIn painted on a brick wall."
+      content="A portfolio website drawn as a Nepali market street called Prem's Pasal. Visitors roll up painted shop shutters in three lanes, for games, tools and AI, and each one opens onto a small playable toy version of a software project, with links to the code. The sky follows the time in Kathmandu. Ends with WhatsApp, Instagram, GitHub and LinkedIn painted on a brick wall."
     />
     <meta
       name="description"
-      content="Prem builds apps, games and websites with AI tools. Roll up a shutter and play with thirteen of them."
+      content="Prem builds apps, games and websites with AI tools. Roll up a shutter and play with them."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="assets/favicon.svg" />
@@ -296,6 +296,7 @@
           />
         </svg>
         <h2 class="vh">Projects</h2>
+        <div id="posts" role="group" aria-label="Choose a lane"></div>
         <div id="shops"></div>
         <p class="tally" id="tally" role="status"></p>
       </main>
@@ -339,19 +340,21 @@
         </svg>
         <span lang="ne">भौ भौ!</span>
       </button>
-      <svg class="bike" viewBox="0 0 170 110" aria-hidden="true">
-        <ellipse cx="86" cy="102" rx="78" ry="6" fill="#0003" />
-        <g fill="none" stroke="#1d1d28" stroke-width="8">
-          <circle cx="34" cy="80" r="20" />
-          <circle cx="138" cy="80" r="20" />
-        </g>
-        <path d="M34 80 62 50h50l26 30M112 50l-8-26h-14" stroke="#8a93a3" stroke-width="6" fill="none" />
-        <path fill="#d8322a" d="M66 36h42l8 18-30 8-24-8Z" />
-        <path fill="#a8201c" d="M96 36h12l8 18-14 4Z" />
-        <path fill="#1d1d28" d="M16 40q28-10 52 0v10H24Z" />
-        <path fill="#8a93a3" d="M66 62h36v24H72Z" />
-        <circle cx="118" cy="38" r="8" fill="#ffe9a8" />
-      </svg>
+      <button id="bike" aria-label="Ride to the next lane">
+        <svg class="bike" viewBox="0 0 170 110" aria-hidden="true">
+          <ellipse cx="86" cy="102" rx="78" ry="6" fill="#0003" />
+          <g fill="none" stroke="#1d1d28" stroke-width="8">
+            <circle cx="34" cy="80" r="20" />
+            <circle cx="138" cy="80" r="20" />
+          </g>
+          <path d="M34 80 62 50h50l26 30M112 50l-8-26h-14" stroke="#8a93a3" stroke-width="6" fill="none" />
+          <path fill="#d8322a" d="M66 36h42l8 18-30 8-24-8Z" />
+          <path fill="#a8201c" d="M96 36h12l8 18-14 4Z" />
+          <path fill="#1d1d28" d="M16 40q28-10 52 0v10H24Z" />
+          <path fill="#8a93a3" d="M66 62h36v24H72Z" />
+          <circle cx="118" cy="38" r="8" fill="#ffe9a8" />
+        </svg>
+      </button>
     </div>
 
     <section id="contact">

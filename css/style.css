@@ -379,11 +379,7 @@ h1 {
 
 /* shutters */
 #shops {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 26px 14px;
-  padding: 0 28px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: 90px;
 }
 .tile {
   display: block;
@@ -904,14 +900,8 @@ dialog::backdrop {
 }
 
 @media (max-width: 1000px) {
-  #shops {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 @media (min-width: 521px) and (max-width: 720px) {
-  body #shops {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 @media (max-width: 720px) {
   .top {
@@ -941,11 +931,6 @@ dialog::backdrop {
     right: -13px;
     bottom: 34px;
     transform: rotate(-45deg) skew(12deg, 12deg);
-  }
-  #shops {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 0 16px;
-    gap: 22px 14px;
   }
   .sh {
     aspect-ratio: 1/1.02;
@@ -1005,35 +990,178 @@ dialog::backdrop {
   }
 }
 
-/* a shop that fills a whole row */
-.wide {
-  grid-column: 1/-1;
+/* lanes: three rows of shops side by side, one on screen at a time */
+#posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 28px 16px;
+}
+#posts button {
+  border: 0;
+  padding: 9px 34px 9px 20px;
+  min-height: 62px;
+  text-align: left;
+  line-height: 1.15;
+  background: var(--blue);
+  color: #fff;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+  transition: transform 0.25s var(--ease);
+  box-shadow: inset 0 0 0 4px #fff;
+}
+#posts b {
+  display: block;
+  font:
+    400 clamp(17px, 2.2vw, 27px)/1.1 "Yatra One",
+    serif;
+}
+#posts span {
+  font-size: 15px;
+}
+#posts i {
+  font-style: normal;
+}
+#posts button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--ink);
+  transform: translateY(5px);
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+#posts button:focus-visible {
+  outline: 4px solid var(--red);
+  outline-offset: -9px;
+}
+#shops {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+#shops::-webkit-scrollbar {
+  display: none;
+}
+.galli {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  isolation: isolate;
+  background: var(--paint);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px 14px;
+  padding: 24px 28px 22px;
+  border-top: 10px solid #0002;
+}
+.galli::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0b1040;
+  opacity: calc(var(--dim) * 1.5);
+  transition: opacity 0.6s;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  grid-column: span var(--w);
+}
+.bd {
+  font-size: clamp(15px, 13cqw, 27px);
 }
 .wide .bd {
-  font-size: 25px;
+  font-size: 26px;
 }
 .wide .sh {
   aspect-ratio: auto;
-  height: clamp(118px, 15vw, 186px);
-}
-.wide .sl svg,
-.wide .in svg {
-  width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 112px;
 }
 .wide .sl svg {
-  height: 82%;
-  margin-bottom: 4px;
+  width: 90%;
+  max-height: 78%;
 }
 .wide .in {
-  left: 4%;
-  width: 92%;
-  top: 38%;
-  bottom: 4%;
+  left: 6%;
+  width: 88%;
+  bottom: 5%;
 }
-.wide.seen .sl {
-  transform: translateY(-70%);
+.wide .in svg {
+  display: block;
+  width: 100%;
+  max-height: 120px;
 }
+.fresh {
+  position: absolute;
+  z-index: 3;
+  right: -9px;
+  top: -13px;
+  background: var(--red);
+  color: #fff;
+  font:
+    400 19px/1 Lobster,
+    cursive;
+  padding: 7px 11px;
+  border-radius: 50%;
+  transform: rotate(9deg);
+  border: 3px solid #fff;
+}
+#bike {
+  position: absolute;
+  bottom: 12px;
+  left: calc(200px + (100% - 366px - max(4vw, 16px)) * var(--p, 0));
+  border: 0;
+  background: none;
+  padding: 0;
+  height: 88px;
+}
+#bike svg {
+  height: 100%;
+  width: 136px;
+}
+#bike.back svg {
+  transform: scaleX(-1);
+}
+@media (max-width: 720px) {
+  #posts {
+    padding: 0 16px 14px;
+    gap: 6px;
+  }
+  #posts button {
+    padding: 8px 20px 8px 11px;
+    clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%);
+  }
+  #posts b {
+    font-size: 18px;
+  }
+  #posts i {
+    display: none;
+  }
+  .galli {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 20px 16px 18px;
+    gap: 16px 10px;
+  }
+  .sh {
+    aspect-ratio: 1/1.12;
+  }
+  #bike {
+    height: 76px;
+    left: calc(146px + (100% - 270px) * var(--p, 0));
+  }
+  #bike svg {
+    width: 116px;
+  }
+  #dog {
+    width: 118px;
+  }
+}
+
+/* Sundry */
 .goods {
   display: flex;
   gap: 7px;
@@ -1066,5 +1194,24 @@ dialog::backdrop {
 @media (max-width: 520px) {
   .goods button:nth-child(n + 4) {
     display: none;
+  }
+}
+/* Falsework */
+.max {
+  flex: 1 1 0 !important;
+  max-height: 190px;
+}
+.bub {
+  background: #fff;
+  border: 3px solid #1c1633;
+  border-radius: 18px;
+  padding: 8px 18px;
+  font-size: 19px;
+  line-height: 1.25;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }

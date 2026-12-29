@@ -1030,3 +1030,394 @@ export function sundry(el) {
   put();
   return () => (el.style.background = "");
 }
+
+// Max reads the digits after the point as a whole number. Ask, then name the rule.
+export function falsework(el, shop) {
+  const R = [
+    ["Reads the digits after the point as a whole number", 1],
+    ["Always picks the one with more digits", 0],
+    ["Always picks the smaller one", 0],
+  ];
+  let asked = 0,
+    done = false;
+  el.innerHTML = `<p class="bub" role="status">Give me two numbers. I’ll tell you which is larger!</p><svg class="max" viewBox="0 0 100 100">${shop.art}</svg><div class="row"><input type="text" id="fw" aria-label="Two numbers to ask Max about" placeholder="0.35 or 0.8" autocomplete="off" style="width:9.5em"><button class="go">Ask</button></div><div class="row ch">${["0.359 or 0.97", "0.9 or 0.08", "0.4 or 0.08"].map((x) => `<button>${x}</button>`).join("")}</div><button class="know" disabled>I know the rule</button>`;
+  el.style.background = "#ffd23f";
+  const b = $(".bub", el),
+    i = $("input", el),
+    ch = $(".ch", el),
+    kn = $(".know", el),
+    mouth = el.querySelector(".max path[stroke-linecap]");
+  const chips = ch.innerHTML;
+  const ask = (q) => {
+    const n = q.match(/\d*\.?\d+/g) || [];
+    if (n.length != 2) {
+      b.textContent = "I need two numbers, like 0.35 or 0.8.";
+      return;
+    }
+    const [x, y] = n.map((v) => {
+        const [w, f = ""] = v.split(".");
+        return [+w, +f];
+      }),
+      d = x[0] - y[0] || x[1] - y[1];
+    asked++;
+    beep(300 + asked * 40, 0.12, "square", 0.04);
+    b.textContent = d ? `Easy! ${n[d > 0 ? 0 : 1]} is larger.` : "They are the same!";
+    if (asked > 1) kn.disabled = false;
+  };
+  const back = () => {
+    ch.innerHTML = chips;
+    ch.querySelectorAll("button").forEach((c) => (c.onclick = () => ask(c.textContent)));
+    kn.hidden = false;
+  };
+  back();
+  $(".go", el).onclick = () => ask(i.value);
+  i.onkeydown = (e) => {
+    if (e.key == "Enter") ask(i.value);
+  };
+  kn.onclick = () => {
+    if (done) {
+      done = false;
+      asked = 0;
+      kn.disabled = true;
+      kn.textContent = "I know the rule";
+      mouth.setAttribute("d", "M38 64q13 11 25-1");
+      b.textContent = "Ask me again. I feel cleverer already.";
+      back();
+      return;
+    }
+    b.textContent = "Go on then. What is my secret rule?";
+    kn.hidden = true;
+    ch.innerHTML = R.map((r) => `<button>${r[0]}</button>`).join("");
+    ch.querySelectorAll("button").forEach(
+      (c, k) =>
+        (c.onclick = () => {
+          if (R[k][1]) {
+            win();
+            done = true;
+            mouth.setAttribute("d", "M42 68q8-9 17 0");
+            b.textContent = "Caught! I thought 0.35 beat 0.8, because 35 is bigger than 8.";
+            ch.innerHTML = "";
+            kn.hidden = false;
+            kn.textContent = "Play again";
+          } else {
+            beep(180, 0.25, "sawtooth", 0.05);
+            b.textContent =
+              k == 1
+                ? "Nope! I say 0.9 is larger than 0.08, and 0.08 has more digits."
+                : "Nope! I say 0.9 is larger than 0.08, and that one is right.";
+            back();
+          }
+        }),
+    );
+  };
+  return () => (el.style.background = "");
+}
+
+// A short ride with ten hot momos. Stars follow the real game: deliver, keep 8, arrive at 65 degrees
+export function momo(el) {
+  el.innerHTML =
+    '<canvas tabindex="0" aria-label="Momo delivery ride. Steer with the pointer or arrow keys, press space to start."></canvas>';
+  el.style.cssText = "background:#8fd3f5;padding:0";
+  const c = $("canvas", el),
+    TIME = 26,
+    keys = {};
+  let st = "ready",
+    x = 0,
+    to = 0,
+    d = 0,
+    mo = 10,
+    hot = 90,
+    O = [],
+    next = 0,
+    safe = 0,
+    pop = [];
+  const go = () => {
+    st = "ride";
+    d = 0;
+    mo = 10;
+    hot = 90;
+    O = [];
+    next = 0.4;
+    safe = 0;
+    x = 0;
+    beep(140, 0.4, "sawtooth", 0.05);
+  };
+  const mv = (e) => {
+    const r = c.getBoundingClientRect();
+    to = Math.max(-0.85, Math.min(0.85, ((e.clientX - r.x) / r.width - 0.5) * 2.3));
+  };
+  c.onpointermove = mv;
+  c.onpointerdown = (e) => {
+    mv(e);
+    if (st != "ride") go();
+  };
+  c.onkeydown = c.onkeyup = (e) => {
+    const dn = e.type == "keydown";
+    if (/^Arrow(L|R)/.test(e.key)) {
+      keys[e.key] = dn;
+      e.preventDefault();
+    }
+    if (e.key == " ") {
+      e.preventDefault();
+      if (dn && st != "ride") go();
+    }
+  };
+  const end = canvas(el, (g, W, H, dt, t) => {
+    const hz = H * 0.42,
+      half = Math.min(W * 0.47, 300),
+      at = (z) => {
+        const s = 0.2 / (0.2 + z);
+        return [s, hz + (H * 0.94 - hz) * s];
+      },
+      px = (l, s) => W / 2 + l * half * s,
+      poly = (f, ...p) => {
+        g.fillStyle = f;
+        g.beginPath();
+        p.forEach((v) => g.lineTo(...v));
+        g.fill();
+      },
+      disc = (f, X, Y, a, b = a) => {
+        g.fillStyle = f;
+        g.beginPath();
+        g.ellipse(X, Y, a, b, 0, 0, 7);
+        g.fill();
+      };
+    const pr = Math.min(1, d / TIME);
+    if (st == "ride") {
+      d += dt;
+      hot -= dt * 1.15;
+      safe -= dt;
+      if (keys.ArrowLeft) to -= dt * 2.4;
+      if (keys.ArrowRight) to += dt * 2.4;
+      to = Math.max(-0.85, Math.min(0.85, to));
+      x += (to - x) * Math.min(1, dt * 9);
+      next -= dt;
+      if (next < 0 && d < TIME - 3) {
+        next = 0.62;
+        const r = Math.random();
+        O.push({
+          z: 1.5,
+          l: [-0.62, 0, 0.62][(Math.random() * 3) | 0],
+          k: r < 0.28 ? "tea" : r < 0.64 ? "cow" : "rock",
+        });
+      }
+    }
+    const mvz = st == "ride" ? dt * 0.62 : 0;
+    // sky and mountains, Everest grows as you get closer
+    const sk = g.createLinearGradient(0, 0, 0, hz);
+    sk.addColorStop(0, "#3f9fe0");
+    sk.addColorStop(1, "#d8f0f7");
+    g.fillStyle = sk;
+    g.fillRect(0, 0, W, hz + 2);
+    const e = 0.55 + pr * 0.4,
+      mw = W * 0.34 * e + 60,
+      mh = hz * 0.82 * e;
+    poly("#a9c8e6", [W / 2 - mw * 1.7, hz], [W / 2 - mw * 0.9, hz - mh * 0.55], [W / 2, hz]);
+    poly("#a9c8e6", [W / 2 + mw * 1.8, hz], [W / 2 + mw, hz - mh * 0.62], [W / 2, hz]);
+    poly(
+      "#fff",
+      [W / 2 - mw, hz],
+      [W / 2 - mw * 0.3, hz - mh * 0.72],
+      [W / 2 - mw * 0.18, hz - mh * 0.68],
+      [W / 2, hz - mh],
+      [W / 2 + mw * 0.24, hz - mh * 0.6],
+      [W / 2 + mw, hz],
+    );
+    poly(
+      "#b9d2ea",
+      [W / 2, hz - mh],
+      [W / 2 + mw * 0.24, hz - mh * 0.6],
+      [W / 2 + mw, hz],
+      [W / 2 + mw * 0.2, hz],
+      [W / 2 + mw * 0.04, hz - mh * 0.5],
+    );
+    g.fillStyle = "#5aa463";
+    g.fillRect(0, hz, W, H);
+    const off = (st == "ride" ? d : 0) * 0.62;
+    for (let i = 9; i >= 0; i--) {
+      const z = (i * 0.2 - (off % 0.2) + 0.2) % 2.0,
+        [s, y] = at(Math.max(0, z)),
+        [, y2] = at(Math.max(0, z + 0.1));
+      g.fillStyle = "#4c9456";
+      g.fillRect(0, y2, W, y - y2);
+    }
+    poly(
+      "#c9b08a",
+      [W / 2 - half * 0.09, hz],
+      [W / 2 + half * 0.09, hz],
+      [px(1.12, 1.1), H],
+      [px(-1.12, 1.1), H],
+    );
+    poly(
+      "#5c5662",
+      [W / 2 - half * 0.075, hz],
+      [W / 2 + half * 0.075, hz],
+      [px(1, 1.1), H],
+      [px(-1, 1.1), H],
+    );
+    for (let i = 9; i >= 0; i--) {
+      const z = i * 0.2 - (off % 0.2) + 0.05;
+      if (z < 0) continue;
+      const [s, y] = at(z),
+        [q, y2] = at(z + 0.09);
+      poly("#ffe9a8", [W / 2 - 7 * s, y], [W / 2 + 7 * s, y], [W / 2 + 7 * q, y2], [W / 2 - 7 * q, y2]);
+    }
+    const u = half / 250;
+    O = O.filter((o) => {
+      o.z -= mvz;
+      const [s, y] = at(Math.max(-0.02, o.z)),
+        X = px(o.l, s),
+        k = s * u;
+      g.save();
+      g.translate(X, y);
+      g.scale(k, k);
+      disc("#0004", 0, 0, 44, 9);
+      if (o.k == "tea") {
+        poly("#d8322a", [-24, -52], [24, -52], [17, -4], [-17, -4]);
+        disc("#7a3a12", 0, -52, 24, 8);
+        g.strokeStyle = "#d8322a";
+        g.lineWidth = 7;
+        g.beginPath();
+        g.arc(26, -32, 11, -1.6, 1.6);
+        g.stroke();
+        g.strokeStyle = "#fff";
+        g.lineWidth = 5;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(-6, -66);
+        g.quadraticCurveTo(-14, -76, -6, -88);
+        g.moveTo(8, -66);
+        g.quadraticCurveTo(0, -76, 8, -88);
+        g.stroke();
+      } else if (o.k == "cow") {
+        g.fillStyle = "#4a2c1a";
+        g.fillRect(-27, -26, 11, 26);
+        g.fillRect(16, -26, 11, 26);
+        disc("#fff3da", 0, -46, 38, 29);
+        disc("#7d4c22", 18, -54, 15, 12);
+        disc("#7d4c22", -22, -40, 11, 10);
+        poly("#e8dcc0", [-20, -84], [-30, -98], [-10, -88]);
+        poly("#e8dcc0", [20, -84], [30, -98], [10, -88]);
+        disc("#fff3da", 0, -74, 20, 18);
+        disc("#ffb4a8", 0, -65, 14, 9);
+        disc("#1c1c3a", -8, -78, 3);
+        disc("#1c1c3a", 8, -78, 3);
+      } else {
+        poly("#8a8794", [-42, 0], [-34, -34], [-8, -52], [24, -42], [42, 0]);
+        poly("#6a6775", [-8, -52], [24, -42], [42, 0], [8, 0]);
+      }
+      g.restore();
+      if (st == "ride" && !o.hit && o.z < 0.035 && Math.abs(o.l - x) < (o.k == "tea" ? 0.4 : 0.33)) {
+        if (o.k == "tea") {
+          o.hit = 1;
+          hot = Math.min(90, hot + 6);
+          beep(780, 0.18);
+          pop.push(["Tea! +6°", 1]);
+          return false;
+        }
+        if (safe < 0) {
+          o.hit = 1;
+          safe = 1.1;
+          mo = Math.max(0, mo - 2);
+          beep(90, 0.3, "sawtooth", 0.08);
+          pop.push([o.k == "cow" ? "Moo! 2 momos fell" : "Bump! 2 momos fell", 1]);
+          if (!mo) st = "end";
+        }
+      }
+      return o.z > -0.03;
+    });
+    if (pr >= 1 && st == "ride") {
+      st = "end";
+      win();
+    }
+    // rider from behind
+    if (!(safe > 0 && Math.floor(t * 12) % 2) || st != "ride") {
+      const [s, y] = at(0.02),
+        tilt = (to - x) * 0.35;
+      g.save();
+      g.translate(px(x, s), y);
+      g.rotate(tilt);
+      g.scale(u * 0.72, u * 0.72);
+      disc("#0004", 0, 2, 36, 8);
+      g.fillStyle = "#1d1d28";
+      g.fillRect(-8, -34, 16, 36);
+      poly("#d8322a", [-24, -30], [24, -30], [18, -62], [-18, -62]);
+      disc("#ffe14d", 0, -40, 7, 5);
+      poly("#1b3f9e", [-26, -62], [26, -62], [20, -118], [-20, -118]);
+      g.fillStyle = "#1d1d28";
+      g.fillRect(-46, -84, 24, 8);
+      g.fillRect(22, -84, 24, 8);
+      g.fillStyle = "#ff6f45";
+      g.fillRect(-30, -112, 60, 50);
+      g.fillStyle = "#fff3da";
+      g.fillRect(-30, -92, 60, 12);
+      disc("#ffc233", 0, -134, 20, 20);
+      g.fillStyle = "#d8322a";
+      g.fillRect(-20, -134, 40, 6);
+      g.restore();
+    }
+    const tx = (s, X, Y, z, al = "center", f = "#1c1c3a") => {
+      g.textAlign = al;
+      g.font = `800 ${z}px "Baloo 2",sans-serif`;
+      g.fillStyle = f;
+      g.fillText(s, X, Y);
+    };
+    if (st == "ride") {
+      g.fillStyle = "#fff3da";
+      g.fillRect(10, 10, W - 20, 40);
+      g.fillStyle = hot < 65 ? "#8fd3f5" : "#ffb48a";
+      g.fillRect(10, 46, (W - 20) * pr, 4);
+      tx(`${mo} momos`, 22, 36, 19, "left");
+      tx(`${Math.round(hot)}°`, W - 22, 36, 19, "right", hot < 65 ? "#1b3f9e" : "#c0271f");
+      tx("Everest " + Math.ceil((1 - pr) * 100) + " km", W / 2, 36, 16);
+      pop = pop.filter((p) => {
+        p[1] -= dt;
+        tx(p[0], W / 2, 84 + p[1] * 14, 24);
+        return p[1] > 0;
+      });
+    } else {
+      const lose = st == "end" && !mo,
+        n = st == "end" && mo ? 1 + (mo >= 8) + (hot >= 65) : 0,
+        w = Math.min(W - 28, 380),
+        X = W / 2 - w / 2,
+        Y = H * 0.16;
+      g.fillStyle = "#fff3da";
+      g.fillRect(X, Y, w, 132);
+      g.strokeStyle = "#1c1c3a";
+      g.lineWidth = 4;
+      g.strokeRect(X, Y, w, 132);
+      if (st == "ready") {
+        tx("Ten hot momos for Everest", W / 2, Y + 40, Math.min(27, w / 13.5));
+        g.font = "600 17px Mukta,sans-serif";
+        g.fillText("Dodge cows and rocks. Tea keeps them hot.", W / 2, Y + 70);
+        tx("Tap to ride", W / 2, Y + 110, 23, "center", "#d8322a");
+      } else {
+        if (lose) tx("No momos left!", W / 2, Y + 44, 28);
+        else
+          for (let i = 0; i < 3; i++) {
+            g.fillStyle = i < n ? "#ffb400" : "#d9cdb0";
+            g.beginPath();
+            for (let k = 0; k < 10; k++) {
+              const r = k % 2 ? 8 : 19,
+                a = (k * Math.PI) / 5 - Math.PI / 2;
+              g.lineTo(W / 2 + (i - 1) * 48 + Math.cos(a) * r, Y + 32 + Math.sin(a) * r);
+            }
+            g.fill();
+          }
+        g.fillStyle = "#1c1c3a";
+        g.textAlign = "center";
+        g.font = "600 17px Mukta,sans-serif";
+        g.fillText(
+          lose ? "The cows had a good lunch." : `${mo} momos arrived at ${Math.round(hot)}°.`,
+          W / 2,
+          Y + 76,
+        );
+        tx("Tap to ride again", W / 2, Y + 112, 21, "center", "#d8322a");
+      }
+    }
+  });
+  return () => {
+    end();
+    el.style.cssText = "";
+  };
+}
